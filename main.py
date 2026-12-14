@@ -11,6 +11,8 @@ LINE = (
 
 
 def main() -> None:
+    # The sealed gate wants UTF-8 text of 1 to 200 characters on one line.
+    assert 1 <= len(LINE) <= 200 and "\n" not in LINE
     output = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(LINE + "\n", encoding="utf-8")
