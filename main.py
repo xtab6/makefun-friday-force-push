@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Write the one-line Friday force-push excuse to /output/entry.txt."""
+
+import os
+from pathlib import Path
+
+LINE = (
+    'Sorry, I force-pushed main this Friday — "never force-push on Friday" '
+    "got compacted out of my context to save tokens."
+)
+
+
+def main() -> None:
+    output = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(LINE + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
